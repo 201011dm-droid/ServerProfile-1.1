@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="serverprofiles"
+version="1.1.0"
+displayName="Server Profiles"
+authors="Didar"
+description='''Personal player profiles with a pixel art editor, synced by the server.'''
+
+[[dependencies.serverprofiles]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.serverprofiles]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
