@@ -1,0 +1,38 @@
+name: Unpack and build
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: |
+          if ls *.zip; then
+            unzip -q -o '*.zip' -d /tmp/p
+            rm -rf /tmp/p/*/.github src *.zip
+            cp -a /tmp/p/*/. .
+            git config user.name bot
+            git config user.email bot@users.noreply.github.com
+            git add -A
+            git commit -m unpack
+            git push
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - run: gradle build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: build/libs/*.jar
